@@ -3,11 +3,54 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { portfolioFilters, portfolioIntro } from '@/data/content';
 import { gallery as defaultGallery, photo } from '@/data/images';
-import { gsap, ScrollTrigger, useGsap } from '@/lib/motion';
+import { gsap, ScrollTrigger, reducedMotion, useGsap } from '@/lib/motion';
 import Photo from './Photo';
 import Reveal from './Reveal';
 import SplitText from './SplitText';
 import Lightbox from './Lightbox';
+
+// "View" cursor: a maroon circle that follows the mouse while it's over a portfolio
+// image, in place of the normal pointer. Mouse/trackpad only (touch keeps tap-to-open).
+function useViewCursor(areaRef, cursorRef) {
+  useEffect(() => {
+    const area = areaRef.current;
+    const cur = cursorRef.current;
+    if (!area || !cur || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined;
+    const still = reducedMotion();
+    const xTo = gsap.quickTo(cur, 'x', { duration: still ? 0 : 0.45, ease: 'power3.out' });
+    const yTo = gsap.quickTo(cur, 'y', { duration: still ? 0 : 0.45, ease: 'power3.out' });
+    let shown = false;
+    let last = null; // last pointer position, to re-check what's under it while scrolling
+    const show = (on, e) => {
+      if (on === shown) return;
+      shown = on;
+      if (on && e) gsap.set(cur, { x: e.clientX, y: e.clientY }); // appear where the mouse is
+      gsap.to(cur, { scale: on ? 1 : 0, duration: still ? 0 : 0.45, ease: on ? 'back.out(1.6)' : 'power3.out', overwrite: 'auto' });
+    };
+    const onMove = (e) => {
+      last = { x: e.clientX, y: e.clientY };
+      xTo(e.clientX); yTo(e.clientY);
+      show(!!e.target.closest('.gallery__btn'), e);
+    };
+    const onLeave = () => { last = null; show(false); };
+    const onScroll = () => {
+      if (!last) return;
+      const el = document.elementFromPoint(last.x, last.y);
+      show(!!(el && area.contains(el) && el.closest('.gallery__btn')));
+    };
+    const onClick = () => show(false); // lightbox opens over it
+    area.addEventListener('pointermove', onMove);
+    area.addEventListener('pointerleave', onLeave);
+    area.addEventListener('click', onClick);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      area.removeEventListener('pointermove', onMove);
+      area.removeEventListener('pointerleave', onLeave);
+      area.removeEventListener('click', onClick);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [areaRef, cursorRef]);
+}
 
 // 3 columns from 1000px, otherwise 2. Server render assumes 3; corrected before paint.
 function useColumns() {
@@ -35,6 +78,8 @@ export default function Portfolio({
   const triggerRefs = useRef({});
   const openerId = useRef(null);
   const gridRef = useRef(null);
+  const cursorRef = useRef(null);
+  useViewCursor(gridRef, cursorRef);
   const cols = useColumns();
 
   const all = useMemo(() => source.map((g) => (typeof g === 'string' ? { id: g, category: null } : g)), [source]);
@@ -118,6 +163,8 @@ export default function Portfolio({
           ))}
         </div>
       </div>
+
+      <span className="view-cursor" ref={cursorRef} aria-hidden="true">View</span>
 
       {openIndex !== null && (
         <Lightbox items={items.map((it) => ({ ...photo(it.id), id: it.id }))} index={openIndex} onIndex={setOpenIndex} onClose={closeLightbox} />

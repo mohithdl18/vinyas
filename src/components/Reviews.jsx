@@ -12,8 +12,12 @@ export default function Reviews() {
   useGsap(ref, () => {
     // Quotes surface line by line as they enter, then drift at slightly different speeds.
     ref.current.querySelectorAll('.quote').forEach((q, i) => {
-      gsap.from(q.querySelector('blockquote p'), {
+      gsap.from(q.querySelector('.quote__lead'), {
         y: 50, opacity: 0, filter: 'blur(6px)', duration: 1.4, ease: 'expo.out',
+        scrollTrigger: { trigger: q, start: 'top 88%', once: true },
+      });
+      gsap.from(q.querySelector('blockquote'), {
+        y: 24, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.2,
         scrollTrigger: { trigger: q, start: 'top 88%', once: true },
       });
       gsap.from(q.querySelector('figcaption'), {
@@ -26,7 +30,7 @@ export default function Reviews() {
       });
       if (window.innerWidth >= 900) {
         gsap.to(q, {
-          y: [-30, 40, -60][i] || 0, ease: 'none',
+          y: [-20, 30, -40][i] || 0, ease: 'none',
           scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true },
         });
       }
@@ -50,7 +54,9 @@ export default function Reviews() {
           {testimonials.map((t, i) => (
             <li key={t.name} className={`quote quote--${i + 1}`}>
               <figure>
-                <blockquote><p>“{t.quote}”</p></blockquote>
+                {/* Highlight is visual only; the full review below is what's read out. */}
+                <p className="quote__lead" aria-hidden="true">“{t.lead || t.quote}”</p>
+                <blockquote><p>{t.text}</p></blockquote>
                 <figcaption>— {t.name}</figcaption>
               </figure>
             </li>

@@ -67,7 +67,7 @@ const jsonLd = {
   name: business.name,
   description: 'Bridal, photoshoot and everyday glam makeup by Vinu Gokul.',
   founder: { '@type': 'Person', name: business.artist, jobTitle: 'Makeup Artist' },
-  telephone: '+91-8792360309',
+  telephone: '+91-9108106359',
   email: business.email,
   address: {
     '@type': 'PostalAddress',

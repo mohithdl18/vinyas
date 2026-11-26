@@ -7,9 +7,9 @@ export const business = {
   name: 'Vinyas Elegance',
   artist: 'Vinu Gokul',
   location: 'Sanjaynagar, Bangalore',
-  phoneDisplay: '+91 87923 60309',
-  phoneTel: '+918792360309',
-  whatsappNumber: '918792360309',
+  phoneDisplay: '+91 91081 06359',
+  phoneTel: '+919108106359',
+  whatsappNumber: '919108106359',
   email: 'vinyaselegance@gmail.com',
   instagram: 'https://www.instagram.com/vinyaselegance/',
   instagramHandle: '@vinyaselegance',
@@ -41,7 +41,7 @@ export const nav = [
 
 export const hero = {
   headline: 'Bridal makeup that feels like you.',
-  copy: 'Timeless, camera-ready makeup by Vinu Gokul. A look shaped around your features, your style, and how you want to feel on the day.',
+  copy: 'Beauty that feels like you, only elevated. Vinu Gokul creates refined, camera-ready looks tailored to your features, personal style and the moments that matter most.',
   primary: { label: 'Check Availability', message: 'availability' },
   secondary: { label: 'Explore the Portfolio', href: '/#portfolio' },
 };
@@ -73,7 +73,7 @@ export const services = [
     button: 'Enquire',
     message: 'bridal',
     layout: 'feature',
-    images: ['weddingFull', 'receptionStanding'],
+    images: ['bridalRedLehenga', 'bridalPinkLehenga'],
   },
   {
     id: 'photoshoot',
@@ -84,7 +84,7 @@ export const services = [
     button: 'Enquire',
     message: 'photoshoot',
     layout: 'offset',
-    images: ['veenaEditorial'],
+    images: ['photoshootVintageRoom'],
   },
   {
     id: 'everyday',
@@ -95,7 +95,7 @@ export const services = [
     button: 'Enquire',
     message: 'everyday',
     layout: 'pair',
-    images: ['festiveSilk', 'sequinGlam'],
+    images: ['everydayYellowSaree', 'everydayPurpleSilk'],
   },
 ];
 
@@ -207,14 +207,26 @@ export const reviewsIntro = {
 };
 
 // Quoted exactly — do not edit wording.
+// `quote` = highlight reused on service pages; `lead` = shorter highlight for the
+// home page (falls back to `quote`); `text` = the client's full review, verbatim.
 export const testimonials = [
-  { quote: 'Having her felt like having a friend by my side.', name: 'Rebecca Castro' },
+  {
+    quote: 'Having her felt like having a friend by my side.',
+    text: 'We had two weddings, a Christian and a Hindu one. On the engagement and wedding days, she had everything under control, made us look gorgeous, and even draped sarees for my mom, sister, and me. What touched me most was that she stayed beyond what was expected, ensuring I was comfortable till the very end. Having her felt like having a friend by my side.',
+    name: 'Rebecca Castro',
+  },
   {
     quote:
       'She nailed the traditional, regal bridal look. Beyond her incredible talent, she was such a calming and professional presence amidst the chaos.',
+    lead: 'She nailed the traditional, regal bridal look.',
+    text: 'I cannot thank Vinu enough for making me look and feel like a dream on my big days! I booked her for both my engagement and wedding, and she created two stunning, distinct looks that were absolute perfection. She nailed the traditional, regal bridal look. Beyond her incredible talent, she was such a calming and professional presence amidst the chaos. If you are a bride looking for someone who truly understands Indian features and bridal needs.',
     name: 'Shruti Agarwal',
   },
-  { quote: 'And it lasted all day long!', name: 'Spoorthi Nandakumar' },
+  {
+    quote: 'And it lasted all day long!',
+    text: 'Thank you so much for the lovely makeup. The compliments I received were unreal. I was very skeptical and indecisive about what I wanted, but the result was brilliant. I was delighted with the way how I looked. 🥰 And it lasted all day long! You are extremely professional & so prompt when it comes to your work, which I admire the most.',
+    name: 'Spoorthi Nandakumar',
+  },
 ];
 
 export const marquee = ['Bridal', 'Engagement', 'Reception', 'Photoshoot', 'Everyday Glam', 'Sanjaynagar, Bangalore'];

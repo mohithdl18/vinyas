@@ -20,6 +20,32 @@ export function resolvePhoto(file) {
 }
 
 export const photos = {
+  // ── Home page Services section ──
+  bridalRedLehenga: {
+    file: 'bridal-01.jpg', width: 1717, height: 2576, focal: '48% 30%',
+    alt: 'Bride in a red embroidered lehenga and veil, with a polished, glowing bridal look, standing by a curtain in soft light',
+    caption: 'Wedding',
+  },
+  bridalPinkLehenga: {
+    file: 'bridal-02.jpg', width: 1717, height: 2576, focal: '58% 28%',
+    alt: 'Smiling bride in a pink embroidered lehenga with a mint-stone choker and maang tikka, framed by leaves',
+    caption: 'Wedding',
+  },
+  photoshootVintageRoom: {
+    file: 'photoshoot-hero.jpg', width: 2576, height: 2576, focal: '30% 30%',
+    alt: 'Model in a red embellished saree and green blouse beside a vintage dressing table and radio, in a styled period room',
+    caption: 'Editorial shoot',
+  },
+  everydayPurpleSilk: {
+    file: 'everyday-1.jpg', width: 1080, height: 1350, focal: '45% 26%',
+    alt: 'Woman in a purple and gold silk half-saree with a braid and red lip, smiling as she adjusts her bangles',
+    caption: 'Festive',
+  },
+  everydayYellowSaree: {
+    file: 'everyday-2.jpg', width: 2061, height: 2576, focal: '55% 30%',
+    alt: 'Woman in a lime-yellow saree with soft curls, a maang tikka and statement necklace, under trees',
+    caption: 'Occasion',
+  },
   heroGreenSilk: {
     file: 'hero-bride-green-silk.jpg', width: 2164, height: 2576, focal: '72% 26%',
     alt: 'Smiling bride in a red silk saree and green embroidered blouse, with jasmine and lotus garlands, seated before a floral wall',
@@ -63,7 +89,7 @@ export const photos = {
   floralJewellery: {
     file: 'floral-jewellery-ceremony.jpg', width: 1096, height: 1378, focal: '50% 25%',
     alt: 'Bride wearing pink floral jewellery and a coral dupatta, with fresh, dewy makeup',
-    caption: 'Floral ceremony',
+    caption: 'Haldi',
   },
   redSareeEditorial: {
     file: 'red-saree-editorial.jpg', width: 1272, height: 1078, focal: '22% 30%',

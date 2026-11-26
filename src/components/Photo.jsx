@@ -52,10 +52,13 @@ export default function Photo({
         });
     }
     if (reveal) {
+      // The wipe keeps the photo's rounded corners, and is removed once done.
+      const r = getComputedStyle(ref.current).borderRadius || '0px';
       gsap.fromTo(ref.current,
-        { clipPath: 'inset(100% 0% 0% 0%)' },
+        { clipPath: `inset(100% 0% 0% 0% round ${r})` },
         {
-          clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', delay: revealDelay,
+          clipPath: `inset(0% 0% 0% 0% round ${r})`, duration: 1.4, ease: 'expo.out', delay: revealDelay,
+          clearProps: 'clipPath',
           scrollTrigger: { trigger: ref.current, start: 'top 88%', once: true },
         });
       if (img) gsap.from(img, {

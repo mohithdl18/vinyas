@@ -45,8 +45,9 @@ function AccordionItem({ q, a }) {
 export default function Booking({ message = booking.primary.message, label = booking.primary.label }) {
   const ref = useRef(null);
   useGsap(ref, () => {
-    gsap.fromTo('.booking__ghost', { xPercent: 8 }, {
-      xPercent: -18, ease: 'none',
+    // Gentle drift around centre, so the word always stays fully on screen.
+    gsap.fromTo('.booking__ghost', { x: 0, xPercent: -47 }, {
+      x: 0, xPercent: -53, ease: 'none',
       scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
