@@ -107,7 +107,7 @@ export default function Portfolio({
                       aria-label={`Open image: ${p.alt}`}
                       aria-haspopup="dialog"
                     >
-                      <Photo id={it.id} parallax={0.1} sizes="(min-width: 1000px) 33vw, 50vw" />
+                      <Photo id={it.id} parallax={0.1} sizes="(min-width: 1000px) 33vw, 50vw" loader={i} />
                       <span className="gallery__view" aria-hidden="true">View</span>
                     </button>
                     {p.caption && <p className="gallery__caption">{p.caption}</p>}

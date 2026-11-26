@@ -65,16 +65,9 @@ Images are served through `next/image`, which resizes them and converts them to 
 
 ## Fonts
 
-Titles use **Playfair Display**; text is set to **Gotham**, with **Montserrat** standing in until the licensed Gotham files are added. Both free fonts are self-hosted from `src/fonts/` (SIL Open Font License, licence files included), so no request goes to Google.
+Headings, titles and the wordmark use **Cinzel**; everything else uses **Poppins**. Both are self-hosted from `src/fonts/` (SIL Open Font License, licence files included), so no request goes to Google. They're loaded in `src/app/layout.js`.
 
-To switch to Gotham once licensed: put `Gotham-Book.woff2` and `Gotham-Medium.woff2` in `src/fonts/` and add to the top of `globals.css`:
-
-```css
-@font-face { font-family: 'Gotham'; src: url('../fonts/Gotham-Book.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Gotham'; src: url('../fonts/Gotham-Medium.woff2') format('woff2'); font-weight: 500 600; font-display: swap; }
-```
-
-The font stack already lists Gotham first, so it switches over automatically.
+Cinzel has no italic, so the italic accents in titles (e.g. "like you.") show upright and keep their maroon colour.
 
 ## Motion & accessibility
 

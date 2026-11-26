@@ -62,7 +62,7 @@ export default function About() {
               <Reveal key={i} delay={i * 120}><p className={i === 0 ? 'lede' : ''}>{p}</p></Reveal>
             ))}
           </div>
-          <Reveal delay={260}><p className="about__signature" aria-hidden="true">— Vinu</p></Reveal>
+          <Reveal delay={260}><p className="about__signature" aria-hidden="true">— Vinu Gokul</p></Reveal>
         </div>
       </div>
     </section>

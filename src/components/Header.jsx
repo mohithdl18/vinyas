@@ -5,7 +5,6 @@ import { business, nav, hero, services, waLink } from '@/data/content';
 import { useRoute } from '@/lib/route';
 import { startScroll, stopScroll } from '@/lib/motion';
 import WhatsAppButton from './WhatsAppButton';
-import { WhatsAppIcon } from './Icons';
 
 function ServicesMenu({ route }) {
   const [open, setOpen] = useState(false);
@@ -106,6 +105,7 @@ export default function Header() {
         <a className="wordmark" href="/" aria-label={`${business.name} — home`}>
           Vinyas <em>Elegance</em>
         </a>
+        <span className="header__divider" aria-hidden="true" />
 
         <nav className="header__nav" aria-label="Main">
           <ul>
@@ -117,7 +117,9 @@ export default function Header() {
           </ul>
         </nav>
 
-        <WhatsAppButton className="header__cta" variant="solid" message={hero.primary.message} label={hero.primary.label} />
+        <div className="header__actions">
+          <WhatsAppButton className="header__cta" variant="solid" message={hero.primary.message} label={hero.primary.label} />
+        </div>
 
         <button
           ref={toggleRef}
@@ -131,6 +133,14 @@ export default function Header() {
           <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
         </button>
       </div>
+
+      <svg className="nav-glass-defs" aria-hidden="true" focusable="false">
+        <filter id="nav-glass" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.022" numOctaves="2" seed="7" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="2.5" result="soft" />
+          <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
 
       <div id="mobile-menu" ref={panelRef} className="mobile-menu" hidden={!open}>
         <nav aria-label="Mobile">
@@ -154,7 +164,7 @@ export default function Header() {
           </ul>
         </nav>
         <a className="btn btn--light mobile-menu__cta" href={waLink('availability')} target="_blank" rel="noopener noreferrer" onClick={close}>
-          <WhatsAppIcon /><span>{hero.primary.label}</span>
+          <span>{hero.primary.label}</span><span className="sr-only"> on WhatsApp (opens WhatsApp)</span>
         </a>
         <p className="mobile-menu__meta">{business.location}</p>
       </div>

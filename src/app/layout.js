@@ -4,26 +4,27 @@ import { business } from '@/data/content';
 import './globals.css';
 
 // Fonts are self-hosted from src/fonts (SIL Open Font License) — no Google request at runtime.
-const playfair = localFont({
+// Cinzel: headings, titles, wordmark. Poppins: everything else.
+const cinzel = localFont({
   src: [
-    { path: '../fonts/playfair-display-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: '../fonts/playfair-display-latin-400-italic.woff2', weight: '400', style: 'italic' },
-    { path: '../fonts/playfair-display-latin-500-normal.woff2', weight: '500', style: 'normal' },
-    { path: '../fonts/playfair-display-latin-500-italic.woff2', weight: '500', style: 'italic' },
+    { path: '../fonts/cinzel-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/cinzel-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/cinzel-latin-600-normal.woff2', weight: '600', style: 'normal' },
   ],
   display: 'swap',
-  variable: '--font-playfair',
+  variable: '--font-cinzel',
 });
 
-// Montserrat stands in for Gotham (licensed). To switch to Gotham, see README → Fonts.
-const montserrat = localFont({
+const poppins = localFont({
   src: [
-    { path: '../fonts/montserrat-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: '../fonts/montserrat-latin-500-normal.woff2', weight: '500', style: 'normal' },
-    { path: '../fonts/montserrat-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/poppins-latin-300-normal.woff2', weight: '300', style: 'normal' },
+    { path: '../fonts/poppins-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/poppins-latin-400-italic.woff2', weight: '400', style: 'italic' },
+    { path: '../fonts/poppins-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/poppins-latin-600-normal.woff2', weight: '600', style: 'normal' },
   ],
   display: 'swap',
-  variable: '--font-montserrat',
+  variable: '--font-poppins',
 });
 
 const HOME_TITLE = 'Vinyas Elegance | Bridal Makeup Artist in Bangalore';
@@ -43,18 +44,18 @@ export const metadata = {
     title: HOME_TITLE,
     description: 'Bridal makeup that feels like you. Timeless, camera-ready makeup by Vinu Gokul in Sanjaynagar, Bangalore.',
     locale: 'en_IN',
-    ...(SITE_URL ? { url: SITE_URL, images: ['/photos/gold-saree-editorial.jpg'] } : {}),
+    ...(SITE_URL ? { url: SITE_URL, images: ['/photos/hero-bride-green-silk.jpg'] } : {}),
   },
   twitter: {
     card: 'summary_large_image',
     title: HOME_TITLE,
     description: 'Timeless, camera-ready bridal makeup by Vinu Gokul in Sanjaynagar, Bangalore.',
-    ...(SITE_URL ? { images: ['/photos/gold-saree-editorial.jpg'] } : {}),
+    ...(SITE_URL ? { images: ['/photos/hero-bride-green-silk.jpg'] } : {}),
   },
 };
 
 export const viewport = {
-  themeColor: '#760708',
+  themeColor: '#500003',
   width: 'device-width',
   initialScale: 1,
 };
@@ -76,19 +77,20 @@ const jsonLd = {
   },
   areaServed: 'Bangalore',
   sameAs: [business.instagram],
-  ...(SITE_URL ? { url: SITE_URL, image: `${SITE_URL}/photos/gold-saree-editorial.jpg` } : {}),
+  ...(SITE_URL ? { url: SITE_URL, image: `${SITE_URL}/photos/hero-bride-green-silk.jpg` } : {}),
   makesOffer: ['Bridal Makeup', 'Photoshoot Makeup', 'Everyday Glam'].map((name) => ({
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name },
   })),
 };
 
-// Runs before first paint: flags that motion is on, so intro elements start hidden.
-const motionFlag = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')}catch(e){}`;
+// Runs before first paint: flags that JS is on (photo loaders), that the browser can
+// refract behind the navbar glass (Chromium), and that motion is on (intro elements start hidden).
+const motionFlag = `document.documentElement.classList.add('js');try{var d=navigator.userAgentData;if(d&&d.brands.some(function(b){return b.brand==='Chromium'}))document.documentElement.classList.add('glass-refract')}catch(e){}try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')}catch(e){}`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={`${playfair.variable} ${montserrat.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${cinzel.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
       </head>

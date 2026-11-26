@@ -6,7 +6,7 @@ import WhatsAppButton from './WhatsAppButton';
 import Reveal from './Reveal';
 import SplitText from './SplitText';
 import { gsap, useGsap } from '@/lib/motion';
-import { PhoneIcon, PlusIcon } from './Icons';
+import { PlusIcon } from './Icons';
 
 function AccordionItem({ q, a }) {
   const [open, setOpen] = useState(false);
@@ -62,7 +62,7 @@ export default function Booking({ message = booking.primary.message, label = boo
           <Reveal delay={200} className="booking__actions">
             <WhatsAppButton variant="light" message={message} label={label} />
             <a className="btn btn--ghost-light" href={`tel:${business.phoneTel}`}>
-              <PhoneIcon /><span>{booking.secondary.label}</span>
+              <span>{booking.secondary.label}</span>
             </a>
           </Reveal>
           <p className="booking__number">

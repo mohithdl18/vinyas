@@ -9,9 +9,12 @@ import Booking from '@/components/Booking';
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      {/* Hero stays pinned while About slides up over it (see .hero-stack in globals.css). */}
+      <div className="hero-stack">
+        <Hero />
+        <About />
+      </div>
       <Marquee />
-      <About />
       <Services />
       <Portfolio />
       <Reviews />

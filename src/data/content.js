@@ -18,13 +18,13 @@ export const business = {
 // WhatsApp prefilled messages — one per booking button.
 export const whatsappMessages = {
   availability:
-    'Hi Vinu, I’d like to check your availability for my event. My event date is ___ and the location is ___.',
+    'Hi Vinu Gokul, I’d like to check your availability for my event. My event date is ___ and the location is ___.',
   bridal:
-    'Hi Vinu, I’d like to enquire about bridal makeup. My wedding or event date is ___ and the location is ___.',
+    'Hi Vinu Gokul, I’d like to enquire about bridal makeup. My wedding or event date is ___ and the location is ___.',
   photoshoot:
-    'Hi Vinu, I’d like to enquire about makeup for a photoshoot. The shoot date is ___ and the location is ___.',
+    'Hi Vinu Gokul, I’d like to enquire about makeup for a photoshoot. The shoot date is ___ and the location is ___.',
   everyday:
-    'Hi Vinu, I’d like to enquire about everyday glam makeup. My event date is ___ and the location is ___.',
+    'Hi Vinu Gokul, I’d like to enquire about everyday glam makeup. My event date is ___ and the location is ___.',
 };
 
 export const waLink = (key) =>
@@ -42,7 +42,7 @@ export const nav = [
 export const hero = {
   headline: 'Bridal makeup that feels like you.',
   copy: 'Timeless, camera-ready makeup by Vinu Gokul. A look shaped around your features, your style, and how you want to feel on the day.',
-  primary: { label: 'Check Availability on WhatsApp', message: 'availability' },
+  primary: { label: 'Check Availability', message: 'availability' },
   secondary: { label: 'Explore the Portfolio', href: '/#portfolio' },
 };
 
@@ -50,7 +50,7 @@ export const about = {
   eyebrow: 'The artist',
   title: 'Meet Vinu Gokul',
   paragraphs: [
-    'I’m Vinu, a makeup artist based in Sanjaynagar, Bangalore. I’ve worked with more than 200 brides from across India and abroad. My signature is timeless bridal makeup that brings out your natural features and photographs beautifully from the first portrait to the last dance.',
+    'I’m Vinu Gokul, a makeup artist based in Sanjaynagar, Bangalore. I’ve worked with more than 200 brides from across India and abroad. My signature is timeless bridal makeup that brings out your natural features and photographs beautifully from the first portrait to the last dance.',
     'We begin with a consultation about your style, outfit, and occasion. Together, we shape a look you’ll feel comfortable wearing. On the day, I bring a calm presence so you can enjoy getting ready.',
   ],
   proof: { figure: '200+', label: 'brides' },
@@ -69,8 +69,8 @@ export const services = [
     slug: 'bridal-makeup',
     number: '01',
     title: 'Bridal Makeup',
-    copy: 'A look for each celebration, from your engagement to your wedding and reception. Vinu takes cues from your outfit, features, and personal style to bring the details together.',
-    button: 'Enquire About Bridal Makeup',
+    copy: 'A look for each celebration, from your engagement to your wedding and reception. Vinu Gokul takes cues from your outfit, features, and personal style to bring the details together.',
+    button: 'Enquire',
     message: 'bridal',
     layout: 'feature',
     images: ['weddingFull', 'receptionStanding'],
@@ -81,7 +81,7 @@ export const services = [
     number: '02',
     title: 'Photoshoot Makeup',
     copy: 'Makeup tailored to your shoot brief, lighting, and styling, with a finish designed to photograph beautifully.',
-    button: 'Enquire About Photoshoot Makeup',
+    button: 'Enquire',
     message: 'photoshoot',
     layout: 'offset',
     images: ['veenaEditorial'],
@@ -92,7 +92,7 @@ export const services = [
     number: '03',
     title: 'Everyday Glam',
     copy: 'Fresh, polished makeup for the occasions you want to dress up for. Keep it soft or add definition to suit your style.',
-    button: 'Enquire About Everyday Glam',
+    button: 'Enquire',
     message: 'everyday',
     layout: 'pair',
     images: ['festiveSilk', 'sequinGlam'],
@@ -114,7 +114,7 @@ export const servicePages = {
     title: 'Bridal Makeup',
     pageTitle: 'Bridal Makeup in Bangalore | Vinyas Elegance',
     tagline: 'A look for each celebration.',
-    intro: 'From your engagement to your wedding and reception, Vinu takes cues from your outfit, features, and personal style to bring the details together.',
+    intro: 'From your engagement to your wedding and reception, Vinu Gokul takes cues from your outfit, features, and personal style to bring the details together.',
     heroImage: 'weddingClose',
     moments: {
       eyebrow: 'Every celebration',
@@ -131,7 +131,7 @@ export const servicePages = {
       items: [
         { title: 'Consultation', copy: 'We talk through your style, outfit, and occasion, and shape a look you’ll feel comfortable wearing.' },
         { title: 'Trial', copy: 'Your makeup trial is complimentary once the booking is confirmed.' },
-        { title: 'On the day', copy: 'Vinu brings a calm presence so you can enjoy getting ready.' },
+        { title: 'On the day', copy: 'Vinu Gokul brings a calm presence so you can enjoy getting ready.' },
       ],
     },
     gallery: ['receptionStanding', 'weddingFull', 'floralJewellery', 'receptionSeated'],
@@ -179,7 +179,7 @@ export const servicePages = {
     feature: {
       eyebrow: 'For the occasion',
       title: 'Dressed up, never overdone',
-      copy: 'Festivals, parties, family functions, and evenings out. Tell Vinu the occasion and your outfit, and she’ll suggest a look to suit.',
+      copy: 'Festivals, parties, family functions, and evenings out. Tell Vinu Gokul the occasion and your outfit, and she’ll suggest a look to suit.',
       image: 'sequinGlam',
     },
   },
@@ -221,9 +221,9 @@ export const marquee = ['Bridal', 'Engagement', 'Reception', 'Photoshoot', 'Ever
 
 export const booking = {
   title: 'Let’s plan your look.',
-  copy: 'Send Vinu your event date, location, and the service you’re interested in. She’ll confirm availability and share the booking details on WhatsApp.',
-  primary: { label: 'Book on WhatsApp', message: 'availability' },
-  secondary: { label: 'Call Vinu' },
+  copy: 'Send Vinu Gokul your event date, location, and the service you’re interested in. She’ll confirm availability and share the booking details on WhatsApp.',
+  primary: { label: 'Check Availability', message: 'availability' },
+  secondary: { label: 'Call Vinu Gokul' },
   detailsTitle: 'Booking Details',
   details: [
     {
@@ -240,7 +240,7 @@ export const booking = {
     },
     {
       q: 'What about travel and timing changes?',
-      a: 'The client covers travel and accommodation charges. Please notify Vinu at least two hours in advance of a timing change to avoid additional charges.',
+      a: 'The client covers travel and accommodation charges. Please notify Vinu Gokul at least two hours in advance of a timing change to avoid additional charges.',
     },
   ],
 };

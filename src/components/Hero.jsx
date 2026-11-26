@@ -19,13 +19,17 @@ export default function Hero() {
     gsap.fromTo('.hero__fade', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.12, delay: 1.05 });
     gsap.fromTo('.hero__rule', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 1.4, ease: 'expo.inOut', delay: 0.6 });
 
-    // Scroll: portrait drifts and the copy lifts away.
+    // Scroll (hero is pinned; About slides over it): portrait drifts, copy lifts away, scene dims.
     gsap.to('.hero__reveal img', {
       yPercent: 12, ease: 'none',
       scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
     });
     gsap.to('.hero__content', {
       yPercent: -18, opacity: 0.2, ease: 'none',
+      scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
+    });
+    gsap.fromTo('.hero__dim', { opacity: 0 }, {
+      opacity: 0.6, ease: 'none',
       scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
     });
   });
@@ -37,6 +41,7 @@ export default function Hero() {
           <Photo id={slots.hero} priority fill sizes="100vw" />
         </div>
         <div className="hero__overlay" aria-hidden="true" />
+        <div className="hero__dim" aria-hidden="true" />
       </div>
 
       <div className="hero__content">

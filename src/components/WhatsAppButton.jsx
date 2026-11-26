@@ -1,7 +1,6 @@
 'use client';
 
 import { waLink } from '@/data/content';
-import { WhatsAppIcon } from './Icons';
 
 /** Every booking/enquiry button goes straight to WhatsApp with its prefilled message. */
 export default function WhatsAppButton({ message = 'availability', label, variant = 'solid', className = '', ...rest }) {
@@ -13,9 +12,8 @@ export default function WhatsAppButton({ message = 'availability', label, varian
       rel="noopener noreferrer"
       {...rest}
     >
-      <WhatsAppIcon />
       <span>{label}</span>
-      <span className="sr-only"> (opens WhatsApp)</span>
+      <span className="sr-only"> on WhatsApp (opens WhatsApp)</span>
     </a>
   );
 }

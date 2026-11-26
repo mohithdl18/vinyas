@@ -20,6 +20,11 @@ export function resolvePhoto(file) {
 }
 
 export const photos = {
+  heroGreenSilk: {
+    file: 'hero-bride-green-silk.jpg', width: 2164, height: 2576, focal: '72% 26%',
+    alt: 'Smiling bride in a red silk saree and green embroidered blouse, with jasmine and lotus garlands, seated before a floral wall',
+    caption: 'Wedding',
+  },
   heroBride: {
     file: 'hero-bride-gold-dupatta.jpg', width: 1062, height: 1440, focal: '50% 24%',
     alt: 'Bride with soft bronze eyes and a red lip, wearing a diamond necklace and gold dupatta, showing her mehendi',
@@ -85,12 +90,12 @@ export const photos = {
 // ── Where each photo appears on the home page ────────────────
 // Don't reuse the hero photo elsewhere.
 export const slots = {
-  hero: 'goldSareeEditorial',
+  hero: 'heroGreenSilk',
   artist: null, // set to a photo id ONLY when the photo is confirmed to be Vinu
 };
 
 // ── Social sharing image (used for og:image once the site has a domain) ──
-export const shareImage = 'goldSareeEditorial';
+export const shareImage = 'heroGreenSilk';
 
 // ── Portfolio gallery (home page) ────────────────────────────
 // Order = display order. `category`: 'bridal' | 'photoshoot' | 'everyday' | null.
@@ -107,6 +112,7 @@ export const gallery = [
   { id: 'receptionSeated', category: 'bridal' },
   { id: 'coupleBeach', category: 'photoshoot' },
   { id: 'redSareeEditorial', category: 'photoshoot' },
+  { id: 'goldSareeEditorial', category: 'photoshoot' },
 ];
 
 export const photo = (id) => (id ? photos[id] : null);

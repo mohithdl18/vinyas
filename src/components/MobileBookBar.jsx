@@ -17,18 +17,20 @@ export default function MobileBookBar() {
     const state = { pastHero: false, nearEnd: new Set() };
     const update = () => setVisible(state.pastHero && state.nearEnd.size === 0);
 
-    const heroIO = new IntersectionObserver(([e]) => {
-      state.pastHero = !e.isIntersecting;
-      update();
-    }, { threshold: 0.15 });
+    // Past the hero = scrolled most of its height (works with the pinned home hero too).
+    const onScroll = () => {
+      const past = !hero || window.scrollY > hero.offsetHeight * 0.85;
+      if (past !== state.pastHero) { state.pastHero = past; update(); }
+    };
     const endIO = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? state.nearEnd.add(e.target.id) : state.nearEnd.delete(e.target.id)));
       update();
     });
 
-    if (hero) heroIO.observe(hero);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     targets.forEach((t) => endIO.observe(t));
-    return () => { heroIO.disconnect(); endIO.disconnect(); };
+    return () => { window.removeEventListener('scroll', onScroll); endIO.disconnect(); };
   }, []);
 
   return (
@@ -36,7 +38,7 @@ export default function MobileBookBar() {
       <WhatsAppButton
         variant="solid"
         message="availability"
-        label="Book on WhatsApp"
+        label="Check Availability"
         tabIndex={visible ? 0 : -1}
       />
     </div>
