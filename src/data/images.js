@@ -202,7 +202,7 @@ export const slots = {
 };
 
 // ── Social sharing image (used for og:image once the site has a domain) ──
-export const shareImage = 'heroGreenSilk';
+export const shareImage = 'blueSilkDoorway'; // the social share image itself is public/og.jpg (see src/lib/seo.js)
 
 // ── Portfolio gallery (home page) ────────────────────────────
 // Order = display order. `category`: 'bridal' | 'photoshoot' | 'everyday' | null.

@@ -1,6 +1,6 @@
 import localFont from 'next/font/local';
 import SiteShell from '@/components/SiteShell';
-import { business } from '@/data/content';
+import { DEFAULT_TITLE, KEYWORDS, SITE_NAME, SITE_URL, pageMetadata, structuredData } from '@/lib/seo';
 import './globals.css';
 
 // Fonts are self-hosted from src/fonts (SIL Open Font License) — no Google request at runtime.
@@ -27,62 +27,38 @@ const poppins = localFont({
   variable: '--font-poppins',
 });
 
-const HOME_TITLE = 'Vinyas Elegance | Bridal Makeup Artist in Bangalore';
-
-// Once the site is live, set SITE_URL (e.g. https://vinyaselegance.com) so
-// social previews and structured data get absolute URLs.
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL;
-
+// Site-wide metadata. Shared values (site address, share image, descriptions)
+// live in src/lib/seo.js; set NEXT_PUBLIC_SITE_URL once the domain is live.
 export const metadata = {
-  ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
-  title: HOME_TITLE,
-  description:
-    'Timeless, camera-ready bridal makeup by Vinu Gokul in Sanjaynagar, Bangalore. Bridal, photoshoot and everyday glam makeup. Check availability on WhatsApp.',
-  openGraph: {
-    type: 'website',
-    siteName: 'Vinyas Elegance',
-    title: HOME_TITLE,
-    description: 'Bridal makeup that feels like you. Timeless, camera-ready makeup by Vinu Gokul in Sanjaynagar, Bangalore.',
-    locale: 'en_IN',
-    ...(SITE_URL ? { url: SITE_URL, images: ['/photos/hero-bride-green-silk.jpg'] } : {}),
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({ path: '/' }),
+  title: { default: DEFAULT_TITLE, template: `%s | ${SITE_NAME}` },
+  applicationName: SITE_NAME,
+  authors: [{ name: 'Vinu Gokul' }],
+  creator: 'Vinu Gokul',
+  publisher: SITE_NAME,
+  keywords: KEYWORDS,
+  category: 'Beauty',
+  referrer: 'origin-when-cross-origin',
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: HOME_TITLE,
-    description: 'Timeless, camera-ready bridal makeup by Vinu Gokul in Sanjaynagar, Bangalore.',
-    ...(SITE_URL ? { images: ['/photos/hero-bride-green-silk.jpg'] } : {}),
-  },
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: 'black-translucent' },
+  other: { 'msapplication-TileColor': '#500003' },
 };
 
 export const viewport = {
   themeColor: '#500003',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 };
 
-// Structured data: only details verified in the brief.
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BeautySalon',
-  name: business.name,
-  description: 'Bridal, photoshoot and everyday glam makeup by Vinu Gokul.',
-  founder: { '@type': 'Person', name: business.artist, jobTitle: 'Makeup Artist' },
-  telephone: '+91-9108106359',
-  email: business.email,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: business.location,
-    addressRegion: 'Karnataka',
-    addressCountry: 'IN',
-  },
-  areaServed: 'Bangalore',
-  sameAs: [business.instagram],
-  ...(SITE_URL ? { url: SITE_URL, image: `${SITE_URL}/photos/hero-bride-green-silk.jpg` } : {}),
-  makesOffer: ['Bridal Makeup', 'Photoshoot Makeup', 'Everyday Glam'].map((name) => ({
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name },
-  })),
-};
+// Structured data for Google (business + website), from src/lib/seo.js.
+const jsonLd = structuredData();
 
 // Runs before first paint: flags that JS is on (photo loaders), that the browser can
 // refract behind the navbar glass (Chromium), and that motion is on (intro elements start hidden).

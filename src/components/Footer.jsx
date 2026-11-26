@@ -1,5 +1,6 @@
 'use client';
 
+import Logo from './Logo';
 import { business, footer, services } from '@/data/content';
 
 export default function Footer() {
@@ -15,7 +16,7 @@ export default function Footer() {
     <footer className="footer" id="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <p className="wordmark wordmark--footer">Vinyas <em>Elegance</em></p>
+          <p className="wordmark wordmark--footer"><Logo /></p>
           <p className="footer__line">{footer.line}</p>
           <p className="footer__loc">{business.location}</p>
         </div>

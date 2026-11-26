@@ -1,4 +1,7 @@
-export const metadata = { title: 'Page not found | Vinyas Elegance' };
+export const metadata = {
+  title: { absolute: 'Page not found | Vinyas Elegance' },
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

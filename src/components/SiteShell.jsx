@@ -11,6 +11,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Header from './Header';
+import Logo from './Logo';
 import Footer from './Footer';
 import MobileBookBar from './MobileBookBar';
 import { serviceSlugs } from '@/data/content';
@@ -139,7 +140,7 @@ export default function SiteShell({ children }) {
       <Footer />
       <MobileBookBar key={`bar-${pathname}`} />
       <div className="curtain" ref={curtainRef} aria-hidden="true">
-        <span className="curtain__mark">Vinyas <em>Elegance</em></span>
+        <span className="curtain__mark"><Logo title="" /></span>
       </div>
     </RouteCtx.Provider>
   );

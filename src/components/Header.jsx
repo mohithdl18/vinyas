@@ -1,5 +1,6 @@
 'use client';
 
+import Logo from './Logo';
 import { useEffect, useRef, useState } from 'react';
 import { business, nav, hero, services, waLink } from '@/data/content';
 import { useRoute } from '@/lib/route';
@@ -103,7 +104,7 @@ export default function Header() {
       </a>
       <div className="header__inner">
         <a className="wordmark" href="/" aria-label={`${business.name} — home`}>
-          Vinyas <em>Elegance</em>
+          <Logo title="" />
         </a>
         <span className="header__divider" aria-hidden="true" />
 

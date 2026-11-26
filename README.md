@@ -77,7 +77,17 @@ Cinzel has no italic, so the italic accents in titles (e.g. "like you.") show up
 - Everything switches off when the visitor has **reduce motion** turned on. Content is then shown immediately and scrolling is native.
 - Keyboard: Services dropdown, mobile menu, lightbox (←/→/Esc, focus returns to the image that opened it) and booking accordion.
 
+## Search & social sharing (metadata)
+
+Everything lives in `src/lib/seo.js`: site name, address, default title and description, keywords, the share image, and the structured data Google reads.
+
+- **Share image (all pages):** `public/og.jpg`, 1200 × 630. It's used for WhatsApp, Instagram, Facebook, LinkedIn, X and Google previews on every page. To change it, replace the file and keep the size.
+- **Each page** has its own title, description and canonical link (`pageMetadata()` in `seo.js`). The service pages read theirs from `pageTitle` / `intro` in `src/data/content.js`.
+- **Generated automatically:** `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, the favicon (`src/app/icon.svg`), the Apple home-screen icon (`src/app/apple-icon.png`) and app icons (`public/icon-*.png`).
+- **Structured data:** a BeautySalon listing (name, phone, email, area, Instagram, services) and a WebSite entry, embedded on every page.
+
 ## Before going live
 
-- Set `NEXT_PUBLIC_SITE_URL` to the live domain (e.g. in Vercel's environment variables, `https://vinyaselegance.com`). The social image, social URL and structured data `url`/`image` then fill in automatically.
+- **Set the site address:** add `NEXT_PUBLIC_SITE_URL=https://your-domain.com` to your hosting's environment variables, or to a `.env.local` file. Share previews, canonical links, the sitemap and structured data all use it. On Vercel it falls back to the production domain automatically.
+- After launch, submit `https://your-domain.com/sitemap.xml` in Google Search Console, and check a share preview with a tool like opengraph.xyz.
 - Confirm the photo categories in `src/data/images.js`, especially Everyday Glam: the festive silk photo and the sequin studio portrait are best guesses.

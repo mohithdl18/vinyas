@@ -196,8 +196,8 @@ h1:focus, h1:focus-visible { outline: none; }
   position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center;
   background: var(--primary); color: var(--white); pointer-events: none;
 }
-.curtain__mark { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.5rem); }
-.curtain__mark em { font-style: italic; }
+.curtain__mark { display: block; color: var(--white); }
+.curtain__mark .logo { display: block; width: min(72vw, 460px); height: auto; }
 
 /* ── Header: floating glass pill ───────────────────────
    Over the hero: clear glass (blur + light rim) with white text.
@@ -243,8 +243,11 @@ h1:focus, h1:focus-visible { outline: none; }
   box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
 }
 
-.wordmark { font-family: var(--serif); font-size: 1.3rem; line-height: 1; text-decoration: none; white-space: nowrap; letter-spacing: .01em; }
-.wordmark em { font-style: italic; }
+.logo { display: block; height: auto; }
+.wordmark { display: inline-flex; align-items: center; line-height: 1; text-decoration: none; transition: color .5s var(--ease); }
+.wordmark .logo { height: 24px; width: auto; }
+.header--solid .wordmark { color: var(--primary); }
+.header--open .wordmark { color: var(--white); }
 .header__divider { display: none; width: 1px; height: 26px; margin: 0 1.6rem; background: currentColor; opacity: .3; }
 
 .header__nav { display: none; }
@@ -329,7 +332,7 @@ h1:focus, h1:focus-visible { outline: none; }
   .header__nav, .header__cta, .header__actions { display: inline-flex; }
   .header__divider { display: block; }
   .menu-toggle, .mobile-menu { display: none !important; }
-  .wordmark { font-size: 1.45rem; }
+  .wordmark .logo { height: 30px; }
 }
 
 /* ── Home hero ────────────────────────────────────────
@@ -605,7 +608,8 @@ h1:focus, h1:focus-visible { outline: none; }
 /* ── Footer ───────────────────────────────────────────── */
 .footer { background: var(--primary-deep); color: var(--white); padding: 0 0 calc(2rem + env(safe-area-inset-bottom)); }
 .footer__grid { display: grid; gap: 2.5rem; padding-top: 4rem; padding-bottom: 3rem; }
-.wordmark--footer { font-size: 2.4rem; margin-bottom: .75rem; }
+.wordmark--footer { display: block; margin-bottom: 1.1rem; color: var(--white); }
+.wordmark--footer .logo { width: min(100%, 320px); height: auto; }
 .footer__line, .footer__loc { margin: 0; color: var(--on-dark); font-size: .875rem; }
 .footer__loc { color: var(--on-dark-faint); }
 .footer__services ul { display: grid; gap: .2rem; margin-top: .6rem; }
