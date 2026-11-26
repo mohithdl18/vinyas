@@ -1,0 +1,44 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import WhatsAppButton from './WhatsAppButton';
+
+/**
+ * Compact "Book on WhatsApp" button for mobile.
+ * Appears after the hero, and steps aside when the booking section or footer
+ * is on screen (they have their own buttons) or when the lightbox is open (CSS).
+ */
+export default function MobileBookBar() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const hero = document.getElementById('top');
+    const targets = ['book', 'footer'].map((id) => document.getElementById(id)).filter(Boolean);
+    const state = { pastHero: false, nearEnd: new Set() };
+    const update = () => setVisible(state.pastHero && state.nearEnd.size === 0);
+
+    const heroIO = new IntersectionObserver(([e]) => {
+      state.pastHero = !e.isIntersecting;
+      update();
+    }, { threshold: 0.15 });
+    const endIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? state.nearEnd.add(e.target.id) : state.nearEnd.delete(e.target.id)));
+      update();
+    });
+
+    if (hero) heroIO.observe(hero);
+    targets.forEach((t) => endIO.observe(t));
+    return () => { heroIO.disconnect(); endIO.disconnect(); };
+  }, []);
+
+  return (
+    <div className={`book-bar ${visible ? 'is-visible' : ''}`} aria-hidden={!visible}>
+      <WhatsAppButton
+        variant="solid"
+        message="availability"
+        label="Book on WhatsApp"
+        tabIndex={visible ? 0 : -1}
+      />
+    </div>
+  );
+}
