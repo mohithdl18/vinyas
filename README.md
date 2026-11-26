@@ -28,6 +28,7 @@ Deploys as-is to Vercel (import the folder or repo, no settings needed) or any N
 | `/bridal-makeup` | Bridal Makeup |
 | `/photoshoot-makeup` | Photoshoot Makeup |
 | `/everyday-glam` | Everyday Glam |
+| `/portfolio` | Full portfolio: every photo, filterable (list in `fullGallery`, `src/data/images.js`) |
 
 Home sections can be linked from anywhere: `/#about`, `/#services`, `/#portfolio`, `/#reviews`, `/#book`.
 All pages are pre-rendered as static HTML, each with its own title and description.
@@ -39,7 +40,7 @@ All pages are pre-rendered as static HTML, each with its own title and descripti
 | Home page copy, testimonials, booking terms | `src/data/content.js` |
 | **Service page content** (title, tagline, intro, sections, which photos to use) | `src/data/content.js` → `servicePages` |
 | **WhatsApp messages** and the phone number | `src/data/content.js` (top) |
-| **Photos**: files, focal points, alt text, captions; hero choice; gallery order and categories | `src/data/images.js` + `public/photos/` |
+| **Photos**: files, focal points, alt text, captions; hero choice; home gallery (`gallery`) and full portfolio page (`fullGallery`) order and categories | `src/data/images.js` + `public/photos/` |
 | Colours, fonts, spacing, layouts | `src/app/globals.css` (brand tokens in `@theme` and `:root` at the top) |
 | Animation timing and strength | `src/lib/motion.js`, plus the `parallax={…}` / `reveal` props on each `<Photo>` |
 | Page-change curtain and link handling | `src/components/SiteShell.jsx` |

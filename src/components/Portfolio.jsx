@@ -67,11 +67,13 @@ function useColumns() {
 
 /**
  * Editorial gallery: columns drift at different speeds as you scroll.
- * props: items (defaults to the home gallery), showFilters, title/eyebrow, id
+ * props: items (defaults to the home gallery), showFilters, title/eyebrow, id,
+ *        more – optional { href, label } button under the gallery (e.g. to /portfolio)
  */
 export default function Portfolio({
   items: source = defaultGallery, showFilters = true,
   id = 'portfolio', eyebrow = portfolioIntro.eyebrow, title = portfolioIntro.title, italic = 'Portfolio',
+  more = null,
 }) {
   const [filter, setFilter] = useState('all');
   const [openIndex, setOpenIndex] = useState(null);
@@ -162,6 +164,12 @@ export default function Portfolio({
             </ul>
           ))}
         </div>
+
+        {more && (
+          <Reveal className="portfolio__more">
+            <a className="btn btn--outline" href={more.href}>{more.label}</a>
+          </Reveal>
+        )}
       </div>
 
       <span className="view-cursor" ref={cursorRef} aria-hidden="true">View</span>

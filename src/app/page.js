@@ -16,7 +16,7 @@ export default function HomePage() {
       </div>
       <Marquee />
       <Services />
-      <Portfolio />
+      <Portfolio more={{ href: '/portfolio', label: 'Explore the full portfolio' }} />
       <Reviews />
       <Booking />
     </>

@@ -36,7 +36,7 @@ export default function SiteShell({ children }) {
 
   // Warm up the other pages so the swap under the curtain is instant.
   useEffect(() => {
-    ['/', ...serviceSlugs.map((s) => `/${s}`)].forEach((p) => router.prefetch(p));
+    ['/', '/portfolio', ...serviceSlugs.map((s) => `/${s}`)].forEach((p) => router.prefetch(p));
   }, [router]);
 
   // After a page swap: jump to the right place and refresh scroll animations.
