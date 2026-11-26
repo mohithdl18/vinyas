@@ -2,6 +2,7 @@ import localFont from 'next/font/local';
 import SiteShell from '@/components/SiteShell';
 import { DEFAULT_TITLE, KEYWORDS, SITE_NAME, SITE_URL, pageMetadata, structuredData } from '@/lib/seo';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 
 // Fonts are self-hosted from src/fonts (SIL Open Font License) — no Google request at runtime.
 // Cinzel: headings, titles, wordmark. Poppins: everything else.
@@ -76,6 +77,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SiteShell>{children}</SiteShell>
+        <Analytics />
         <noscript>
           <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
         </noscript>
